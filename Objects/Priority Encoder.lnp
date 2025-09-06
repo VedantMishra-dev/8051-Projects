@@ -1,0 +1,3 @@
+".\Objects\Priority_Encoder.obj" 
+TO ".\Objects\Priority Encoder" 
+PRINT(".\Listings\Priority Encoder.m51")

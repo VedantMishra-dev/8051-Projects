@@ -1,0 +1,91 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    08/29/2025  23:11:46  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\LED_Blinking.obj TO .\Objects\LED_Blinking PRINT (.\Listings\LED_Blinking.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\LED_Blinking.obj (LED_BLINKING)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  .\Objects\LED_Blinking (LED_BLINKING)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     001CH     UNIT         ?PR?__DELAY_1S?LED_BLINKING
+            CODE    081CH     000CH     UNIT         ?PR?MAIN?LED_BLINKING
+            CODE    0828H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\LED_Blinking (LED_BLINKING)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?LED_BLINKING
+
+?PR?MAIN?LED_BLINKING
+  +--> ?PR?__DELAY_1S?LED_BLINKING
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\LED_Blinking (LED_BLINKING)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        LED_BLINKING
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00A0H         PUBLIC        P2
+  C:081CH         PUBLIC        main
+  B:00A0H.0       PUBLIC        LED
+  C:0800H         PUBLIC        __delay_1s
+  -------         PROC          __DELAY_1S
+  -------         DO            
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  08/29/2025  23:11:46  PAGE 2
+
+
+  D:0006H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0800H         LINE#         4
+  C:0800H         LINE#         6
+  C:0803H         LINE#         7
+  C:0806H         LINE#         9
+  C:0810H         LINE#         10
+  C:081BH         LINE#         11
+  -------         ENDPROC       __DELAY_1S
+  -------         PROC          MAIN
+  C:081CH         LINE#         12
+  C:081CH         LINE#         14
+  C:081CH         LINE#         15
+  C:081EH         LINE#         16
+  C:0821H         LINE#         17
+  C:0823H         LINE#         18
+  C:0826H         LINE#         20
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        LED_BLINKING
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0028H BYTE ( 1%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=55
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

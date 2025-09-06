@@ -1,0 +1,220 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    09/06/2025  03:20:24  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\Priority_Encoder.obj TO .\Objects\Priority Encoder PRINT (.\Listings\Priority Enco
+>> der.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\Priority_Encoder.obj (PRIORITY_ENCODER)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+
+
+LINK MAP OF MODULE:  .\Objects\Priority Encoder (PRIORITY_ENCODER)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000CH     UNIT         _DATA_GROUP_
+            IDATA   0014H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     010FH     UNIT         ?C?LIB_CODE
+            CODE    090FH     005BH     UNIT         ?PR?MAIN?PRIORITY_ENCODER
+            CODE    096AH     002DH     UNIT         ?PR?LCD_PULSE?PRIORITY_ENCODER
+            CODE    0997H     0028H     UNIT         ?PR?_LCD_NUMBER?PRIORITY_ENCODER
+            CODE    09BFH     0027H     UNIT         ?PR?LCD_INIT?PRIORITY_ENCODER
+            CODE    09E6H     0025H     UNIT         ?PR?_LCD_STRING?PRIORITY_ENCODER
+            CODE    0A0BH     0022H     UNIT         ?CO?PRIORITY_ENCODER
+            CODE    0A2DH     0020H     UNIT         ?PR?_DELAY?PRIORITY_ENCODER
+            CODE    0A4DH     0011H     UNIT         ?PR?_LCD_DATA?PRIORITY_ENCODER
+            CODE    0A5EH     000EH     UNIT         ?PR?_LCD_CMD?PRIORITY_ENCODER
+            CODE    0A6CH     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\Priority Encoder (PRIORITY_ENCODER)
+
+
+SEGMENT                                    DATA_GROUP 
+  +--> CALLED SEGMENT                    START    LENGTH
+--------------------------------------------------------
+?C_C51STARTUP                            -----    -----
+  +--> ?PR?MAIN?PRIORITY_ENCODER
+
+?PR?MAIN?PRIORITY_ENCODER                0008H    0009H
+  +--> ?CO?PRIORITY_ENCODER
+  +--> ?PR?LCD_INIT?PRIORITY_ENCODER
+  +--> ?PR?_LCD_CMD?PRIORITY_ENCODER
+  +--> ?PR?_LCD_STRING?PRIORITY_ENCODER
+  +--> ?PR?_LCD_NUMBER?PRIORITY_ENCODER
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  09/06/2025  03:20:24  PAGE 2
+
+
+  +--> ?PR?_LCD_DATA?PRIORITY_ENCODER
+  +--> ?PR?_DELAY?PRIORITY_ENCODER
+
+?PR?LCD_INIT?PRIORITY_ENCODER            -----    -----
+  +--> ?PR?_DELAY?PRIORITY_ENCODER
+  +--> ?PR?_LCD_CMD?PRIORITY_ENCODER
+
+?PR?_LCD_CMD?PRIORITY_ENCODER            -----    -----
+  +--> ?PR?LCD_PULSE?PRIORITY_ENCODER
+  +--> ?PR?_DELAY?PRIORITY_ENCODER
+
+?PR?LCD_PULSE?PRIORITY_ENCODER           -----    -----
+  +--> ?PR?_DELAY?PRIORITY_ENCODER
+
+?PR?_LCD_STRING?PRIORITY_ENCODER         0011H    0003H
+  +--> ?PR?_LCD_DATA?PRIORITY_ENCODER
+
+?PR?_LCD_DATA?PRIORITY_ENCODER           -----    -----
+  +--> ?PR?LCD_PULSE?PRIORITY_ENCODER
+  +--> ?PR?_DELAY?PRIORITY_ENCODER
+
+?PR?_LCD_NUMBER?PRIORITY_ENCODER         0011H    0001H
+  +--> ?PR?_LCD_DATA?PRIORITY_ENCODER
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\Priority Encoder (PRIORITY_ENCODER)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        PRIORITY_ENCODER
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  C:0A2DH         PUBLIC        _delay
+  B:00B0H.1       PUBLIC        EN
+  C:0997H         PUBLIC        _lcd_number
+  B:00B0H.0       PUBLIC        RS
+  C:090FH         PUBLIC        main
+  C:09E6H         PUBLIC        _lcd_string
+  C:0A50H         PUBLIC        _lcd_data
+  C:098BH         PUBLIC        lcd_pulse
+  C:0A25H         SYMBOL        _?ix1000
+  C:0A5EH         PUBLIC        _lcd_cmd
+  C:09BFH         PUBLIC        lcd_init
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        t
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:0A2DH         LINE#         8
+  C:0A2DH         LINE#         10
+  C:0A4CH         LINE#         11
+  -------         ENDPROC       _DELAY
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  09/06/2025  03:20:24  PAGE 3
+
+
+  -------         PROC          L?0022
+  -------         ENDPROC       L?0022
+  -------         PROC          LCD_PULSE
+  C:098BH         LINE#         13
+  C:098BH         LINE#         14
+  C:0994H         LINE#         15
+  C:0996H         LINE#         16
+  -------         ENDPROC       LCD_PULSE
+  -------         PROC          _LCD_CMD
+  D:0001H         SYMBOL        cmd
+  C:0A5EH         LINE#         18
+  C:0A60H         LINE#         19
+  C:0A62H         LINE#         20
+  C:0A62H         LINE#         21
+  C:0A62H         LINE#         22
+  C:0A62H         LINE#         23
+  C:0A62H         LINE#         24
+  C:0A65H         LINE#         25
+  -------         ENDPROC       _LCD_CMD
+  -------         PROC          L?0023
+  -------         ENDPROC       L?0023
+  -------         PROC          _LCD_DATA
+  D:0001H         SYMBOL        dat
+  C:0A50H         LINE#         28
+  C:0A52H         LINE#         29
+  C:0A54H         LINE#         30
+  C:0A54H         LINE#         31
+  C:0A54H         LINE#         32
+  C:0A54H         LINE#         33
+  C:0A54H         LINE#         34
+  C:0A57H         LINE#         35
+  -------         ENDPROC       _LCD_DATA
+  -------         PROC          _LCD_STRING
+  D:0011H         SYMBOL        s
+  C:09E6H         LINE#         38
+  C:09ECH         LINE#         39
+  C:09F7H         LINE#         40
+  C:0A08H         LINE#         41
+  C:0A0AH         LINE#         42
+  -------         ENDPROC       _LCD_STRING
+  -------         PROC          _LCD_NUMBER
+  D:0011H         SYMBOL        num
+  C:0997H         LINE#         44
+  C:0999H         LINE#         46
+  C:09A2H         LINE#         47
+  C:09B1H         LINE#         48
+  -------         ENDPROC       _LCD_NUMBER
+  -------         PROC          LCD_INIT
+  C:09BFH         LINE#         51
+  C:09BFH         LINE#         52
+  C:09C6H         LINE#         53
+  C:09CBH         LINE#         54
+  C:09D0H         LINE#         55
+  C:09D5H         LINE#         56
+  C:09DAH         LINE#         57
+  C:09DFH         LINE#         58
+  -------         ENDPROC       LCD_INIT
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  09/06/2025  03:20:24  PAGE 4
+
+
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        code_table
+  D:0010H         SYMBOL        input
+  -------         ENDDO         
+  C:090FH         LINE#         61
+  C:090FH         LINE#         62
+  C:0922H         LINE#         65
+  C:0925H         LINE#         66
+  C:092AH         LINE#         67
+  C:0933H         LINE#         69
+  C:0933H         LINE#         70
+  C:0939H         LINE#         72
+  C:093EH         LINE#         73
+  C:0947H         LINE#         74
+  C:094CH         LINE#         76
+  C:0955H         LINE#         77
+  C:0961H         LINE#         79
+  C:0968H         LINE#         80
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        PRIORITY_ENCODER
+
+  -------         MODULE        ?C?COPY
+  C:08D0H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+  -------         MODULE        ?C?CLDPTR
+  C:08F6H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 015DH BYTE (17%) *
+******************************************************************************
+
+Program Size: data=21.0 xdata=0 code=635
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

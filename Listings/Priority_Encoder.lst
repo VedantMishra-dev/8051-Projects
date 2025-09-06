@@ -1,0 +1,107 @@
+C51 COMPILER V9.60.7.0   PRIORITY_ENCODER                                                  09/06/2025 03:20:24 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE PRIORITY_ENCODER
+OBJECT MODULE PLACED IN .\Objects\Priority_Encoder.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE Priority_Encoder.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\L
+                    -istings\Priority_Encoder.lst) TABS(2) OBJECT(.\Objects\Priority_Encoder.obj)
+
+line level    source
+
+   1          #include <REGX51.H>
+   2          
+   3          sbit RS = P3^0;
+   4          sbit EN = P3^1;
+   5          #define LCD_PORT P2   // P2.4–P2.7 connected to LCD D4–D7
+   6          
+   7          // Small delay
+   8          void delay(unsigned int t) {
+   9   1          unsigned int i,j;
+  10   1          for(i=0;i<t;i++) for(j=0;j<1275;j++);
+  11   1      }
+  12          
+  13          void lcd_pulse(void) {
+  14   1          EN = 1; delay(1);
+  15   1          EN = 0;
+  16   1      }
+  17          
+  18          void lcd_cmd(unsigned char cmd) {
+  19   1          RS = 0;
+  20   1          LCD_PORT = (LCD_PORT & 0x0F) | (cmd & 0xF0); // upper nibble
+  21   1          lcd_pulse();
+  22   1          delay(2);
+  23   1          LCD_PORT = (LCD_PORT & 0x0F) | ((cmd<<4) & 0xF0); // lower nibble
+  24   1          lcd_pulse();
+  25   1          delay(2);
+  26   1      }
+  27          
+  28          void lcd_data(unsigned char dat) {
+  29   1          RS = 1;
+  30   1          LCD_PORT = (LCD_PORT & 0x0F) | (dat & 0xF0);
+  31   1          lcd_pulse();
+  32   1          delay(2);
+  33   1          LCD_PORT = (LCD_PORT & 0x0F) | ((dat<<4) & 0xF0);
+  34   1          lcd_pulse();
+  35   1          delay(2);
+  36   1      }
+  37          
+  38          void lcd_string(char *s) {
+  39   1          while(*s) {
+  40   2              lcd_data(*s++);
+  41   2          }
+  42   1      }
+  43          
+  44          void lcd_number(unsigned char num) {
+  45   1          // Convert number (0–255) to decimal ASCII
+  46   1          lcd_data((num/100)+'0');
+  47   1          lcd_data(((num/10)%10)+'0');
+  48   1          lcd_data((num%10)+'0');
+  49   1      }
+  50          
+  51          void lcd_init(void) {
+  52   1          delay(20);
+  53   1          lcd_cmd(0x02); // return home
+  54   1          lcd_cmd(0x28); // 4-bit, 2 line
+C51 COMPILER V9.60.7.0   PRIORITY_ENCODER                                                  09/06/2025 03:20:24 PAGE 2   
+
+  55   1          lcd_cmd(0x0C); // display ON, cursor off
+  56   1          lcd_cmd(0x06); // entry mode
+  57   1          lcd_cmd(0x01); // clear
+  58   1          delay(2);
+  59   1      }
+  60          
+  61          void main(void) {
+  62   1          unsigned char code_table[8] = {7,6,5,4,3,2,1,0};  // mapping for 74LS148 (active low)
+  63   1          unsigned char input;
+  64   1      
+  65   1          lcd_init();
+  66   1          lcd_cmd(0x80);
+  67   1          lcd_string("Priority Encoder");
+  68   1      
+  69   1          while(1) {
+  70   2              input = P1 & 0x07;   // Read A0–A2 from encoder
+  71   2      
+  72   2              lcd_cmd(0xC0);       // second line
+  73   2              lcd_string("Raw=");
+  74   2              lcd_number(input);   // show raw binary value (0–7)
+  75   2      
+  76   2              lcd_string(" I=");
+  77   2              lcd_data(code_table[input] + '0');  // mapped channel
+  78   2      
+  79   2              delay(200);
+  80   2          }
+  81   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    315    ----
+   CONSTANT SIZE    =     34    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      13
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
